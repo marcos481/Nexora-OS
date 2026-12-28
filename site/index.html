@@ -53,6 +53,7 @@
         <a href="#recursos">Recursos</a>
         <a href="#consultar">Consultar OS</a>
         <a href="#planos">Planos</a>
+        <a href="https://nexora-os.streamlit.app" target="_blank">Entrar no Sistema</a>
         <a href="#cadastro" class="btn btn-primary" style="padding:8px 16px;">7 Dias Grátis</a>
       </div>
     </div>
@@ -291,7 +292,7 @@
         if (resp.ok) {
           box.style.background = "rgba(16,185,129,0.16)";
           box.style.color = "#6ee7b7";
-          box.innerHTML = `<strong>${data.mensagem}</strong><br>Acesse o painel com o e-mail <strong>${payload.email}</strong>.`;
+          box.innerHTML = `<strong>${data.mensagem}</strong><br><a href="https://nexora-os.streamlit.app" target="_blank" style="color:#38bdf8;text-decoration:underline;font-weight:700;">Clique aqui para abrir o Painel NEXORA OS</a> e entre com o e-mail <strong>${payload.email}</strong>.`;
           document.getElementById("formCadastroOS").reset();
         } else {
           box.style.background = "rgba(239,68,68,0.16)";

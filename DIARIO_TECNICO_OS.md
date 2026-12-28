@@ -94,3 +94,5 @@
 ### 28/12/2026 — Preparação do Painel Operacional (`frontend.py`) para Streamlit Community Cloud
 - Atualizado `frontend.py` para apontar por padrão para a API de produção (`https://vercel.app`).
 - Criado `requirements_streamlit.txt` (`streamlit`, `requests`) para publicação gratuita no Streamlit Community Cloud, permitindo acesso mobile externo fora da rede Wi-Fi local.
+- Publicado Painel Operacional no Streamlit Community Cloud (`https://streamlit.app`).
+- Atualizada a landing page `site/index.html` com link direto **Entrar no Sistema** no menu superior e na confirmação de cadastro gratuito.
