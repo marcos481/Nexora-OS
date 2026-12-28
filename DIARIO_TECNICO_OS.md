@@ -89,3 +89,4 @@
 - Criado projeto isolado `nexora-os-site` na Vercel conectado ao diretório `site/` do repositório.
 - Site comercial publicado em produção em `https://nexora-os-site.vercel.app` com SEO, Prova Social, FAQ, Consulta Pública de OS, Atendimento WhatsApp e Cadastro 7 Dias Grátis com UTMs.
 - Configuradas variáveis `DATABASE_URL` (PostgreSQL Neon) e `JWT_SECRET_KEY` como Secrets de produção no projeto `nexora-os-api` na Vercel e publicado novo deploy (`vercel --prod`).
+- Configuradas variáveis `DATABASE_URL` (PostgreSQL Neon) e `JWT_SECRET_KEY` como Secrets de produção no projeto `nexora-os-api` na Vercel e publicado novo deploy (`vercel --prod`).
