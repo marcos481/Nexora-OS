@@ -90,3 +90,7 @@
 - Site comercial publicado em produção em `https://nexora-os-site.vercel.app` com SEO, Prova Social, FAQ, Consulta Pública de OS, Atendimento WhatsApp e Cadastro 7 Dias Grátis com UTMs.
 - Configuradas variáveis `DATABASE_URL` (PostgreSQL Neon) e `JWT_SECRET_KEY` como Secrets de produção no projeto `nexora-os-api` na Vercel e publicado novo deploy (`vercel --prod`).
 - Configuradas variáveis `DATABASE_URL` (PostgreSQL Neon) e `JWT_SECRET_KEY` como Secrets de produção no projeto `nexora-os-api` na Vercel e publicado novo deploy (`vercel --prod`).
+
+### 28/12/2026 — Preparação do Painel Operacional (`frontend.py`) para Streamlit Community Cloud
+- Atualizado `frontend.py` para apontar por padrão para a API de produção (`https://vercel.app`).
+- Criado `requirements_streamlit.txt` (`streamlit`, `requests`) para publicação gratuita no Streamlit Community Cloud, permitindo acesso mobile externo fora da rede Wi-Fi local.

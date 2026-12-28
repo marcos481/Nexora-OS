@@ -3,7 +3,7 @@ import urllib.parse
 import requests
 import streamlit as st
 
-API_URL = os.getenv("NEXORA_OS_API_URL", "http://127.0.0.1:8000").rstrip("/")
+API_URL = os.getenv("NEXORA_OS_API_URL", "https://nexora-os-api.vercel.app").rstrip("/")
 
 st.set_page_config(page_title="NEXORA OS | Gestão de Ordens de Serviço", page_icon="🛠️", layout="wide")
 
