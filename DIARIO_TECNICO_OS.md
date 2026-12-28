@@ -78,3 +78,8 @@
 - Criados `requirements.txt` e `vercel.json` na raiz de `~/projeto_nexora_os` para publicação da API FastAPI na Vercel.
 - Inicializado repositório Git (`main`) com `.gitignore` protegendo arquivos locais e variáveis sensíveis.
 - Otimizado `requirements.txt` removendo `streamlit` (uso apenas local) para acelerar o build e respeitar o limite serverless da Vercel.
+
+### 28/12/2026 — Publicação Oficial da API na Vercel
+- Criado projeto isolado `nexora-os-api` na Vercel conectado ao repositório `marcos481/nexora-os`.
+- API publicada em produção em `https://nexora-os-api.vercel.app`.
+- Atualizada a landing page `site/index.html` para apontar para a API de produção.
