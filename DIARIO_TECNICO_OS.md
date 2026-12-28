@@ -73,3 +73,7 @@
 - Adicionados `site/robots.txt` e `site/sitemap.xml` na pasta comercial do **NEXORA OS** para indexação orgânica no Google.
 - Página comercial `site/index.html` pronta com vitrine, consulta pública de OS pelo cliente, planos, captura automática de UTMs, cadastro 7 dias grátis e atendimento WhatsApp (`(13) 97402-1809`).
 - Adicionadas seções de **Prova Social (Depoimentos)**, **Perguntas Frequentes (FAQ)** e meta tags **Open Graph** na página comercial `site/index.html`.
+
+### 28/12/2026 — Preparação para GitHub e Deploy na Vercel
+- Criados `requirements.txt` e `vercel.json` na raiz de `~/projeto_nexora_os` para publicação da API FastAPI na Vercel.
+- Inicializado repositório Git (`main`) com `.gitignore` protegendo arquivos locais e variáveis sensíveis.
