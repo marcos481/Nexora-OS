@@ -77,3 +77,4 @@
 ### 28/12/2026 — Preparação para GitHub e Deploy na Vercel
 - Criados `requirements.txt` e `vercel.json` na raiz de `~/projeto_nexora_os` para publicação da API FastAPI na Vercel.
 - Inicializado repositório Git (`main`) com `.gitignore` protegendo arquivos locais e variáveis sensíveis.
+- Otimizado `requirements.txt` removendo `streamlit` (uso apenas local) para acelerar o build e respeitar o limite serverless da Vercel.
