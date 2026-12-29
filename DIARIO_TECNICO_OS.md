@@ -96,3 +96,6 @@
 - Criado `requirements_streamlit.txt` (`streamlit`, `requests`) para publicação gratuita no Streamlit Community Cloud, permitindo acesso mobile externo fora da rede Wi-Fi local.
 - Publicado Painel Operacional no Streamlit Community Cloud (`https://streamlit.app`).
 - Atualizada a landing page `site/index.html` com link direto **Entrar no Sistema** no menu superior e na confirmação de cadastro gratuito.
+
+### 29/12/2026 — Normalização Automática da `DATABASE_URL` (Neon + Psycopg 3)
+- Atualizado `database.py` para limpar automaticamente prefixos `psql` ou aspas e converter `postgres://` / `postgresql://` para o driver `postgresql+psycopg://` exigido pelo SQLAlchemy 2.0 em produção na Vercel.
