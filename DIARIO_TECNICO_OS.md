@@ -101,3 +101,9 @@
 - Atualizado `database.py` para limpar automaticamente prefixos `psql` ou aspas e converter `postgres://` / `postgresql://` para o driver `postgresql+psycopg://` exigido pelo SQLAlchemy 2.0 em produção na Vercel.
 - Reforçado parser de `DATABASE_URL` em `database.py` com extração via regex (`postgres(ql)://...`) e fallback seguro para evitar `ArgumentError` no startup serverless da Vercel.
 - Ajustado `vercel.json` com `builds` (`@vercel/python`) e `routes` apontando explicitamente para `main.py` para resolver roteamento HTTP 404 na Vercel.
+
+### 29/12/2026 — Conclusão Oficial e Validação Ponta a Ponta em Produção
+- **Status do Projeto:** CONCLUÍDO E VALIDADO EM PRODUÇÃO.
+- **API em Nuvem:** `https://vercel.app` conectada ao PostgreSQL definitivo (Neon).
+- **Site Comercial & Consulta Pública de OS:** `https://vercel.app` no ar com planos, 7 dias grátis, rastreamento UTM e WhatsApp.
+- **Painel Operacional Mobile/Web:** Publicado no Streamlit Community Cloud (`https://streamlit.app`) e validado em produção (cadastro de oficina, login, clientes, estoque de peças, emissão/edição de OS, geração de PDF com garantia e extrato financeiro).
