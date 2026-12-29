@@ -121,3 +121,4 @@
 ### 29/12/2026 — Verificação no Google Search Console (`nexora-os-site`)
 - Inserida meta tag de verificação `google-site-verification` (`sK8OL_GAxezAFBJH-i-_eykQu08VtTTiYWjyPl1XCAU`) em `site/index.html` e publicado novo deploy em produção na Vercel.
 - Concluída verificação de propriedade via Tag HTML e envio de `sitemap.xml` no Google Search Console (`29/12/2026`), encerrando o ciclo de implantação em nuvem, pagamentos Asaas e indexação SEO do **NEXORA OS**.
+- Corrigido namespace oficial (`http://sitemaps.org`) no `site/sitemap.xml` e republicado em produção (`nexora-os-site`).
