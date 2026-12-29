@@ -112,3 +112,4 @@
 - Criado `asaas_service.py` com suporte aos planos **Essencial (R$ 39,90/mês)**, **Profissional (R$ 59,90/mês)** e **Anual (R$ 399,00/ano)**, seleção automática de ambiente (`PRODUCAO` / `HOMOLOGACAO`) e geração de checkout Asaas.
 - Adicionados endpoints `GET /pagamentos/minha-assinatura`, `POST /pagamentos/checkout` e `POST /pagamentos/webhook/asaas` (com validação `hmac.compare_digest` via `asaas-access-token` e renovação automática da assinatura pela `externalReference`).
 - Criada a aba **💳 Assinatura & Planos** no painel operacional (`frontend.py`).
+- Configuradas chaves de produção `ASAAS_API_KEY_PRODUCAO` e `ASAAS_WEBHOOK_TOKEN` na Vercel (`nexora-os-api`) e publicado novo deploy (`✓ Ready`).
