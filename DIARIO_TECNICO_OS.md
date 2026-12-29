@@ -130,3 +130,4 @@
 
 ### 29/12/2026 — Estabilização de Reconexão PostgreSQL (Neon Cold Start)
 - Adicionados `connect_timeout=15` e `pool_recycle=280` em `database.py` para evitar falhas de login ou perda de sessão quando a instância gratuita do Neon sai do modo de hibernação.
+- Validada conexão definitiva em produção com o banco **PostgreSQL Neon** (`driver: postgresql+psycopg`) no projeto `nexora-os-api` e removida rota temporária de diagnóstico.

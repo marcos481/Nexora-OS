@@ -671,16 +671,3 @@ async def webhook_asaas_os(
             return {"ok": True, "ativado": True, "empresa_id": emp_id, "plano": plano_key}
 
     return {"ok": True, "ativado": False, "evento": evento}
-
-@app.get("/debug-banco")
-def debug_banco(db: Session = Depends(get_db)):
-    from database import db_url
-    qtd_emp = db.query(Empresa).count()
-    qtd_usr = db.query(Usuario).count()
-    emails = [u.email for u in db.query(Usuario).all()]
-    return {
-        "driver": db_url.split("://")[0],
-        "empresas": qtd_emp,
-        "usuarios": qtd_usr,
-        "emails": emails
-    }
