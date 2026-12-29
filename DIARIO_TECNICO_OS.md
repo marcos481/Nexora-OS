@@ -123,3 +123,7 @@
 - Concluída verificação de propriedade via Tag HTML e envio de `sitemap.xml` no Google Search Console (`29/12/2026`), encerrando o ciclo de implantação em nuvem, pagamentos Asaas e indexação SEO do **NEXORA OS**.
 - Corrigido namespace oficial (`http://sitemaps.org`) no `site/sitemap.xml` e republicado em produção (`nexora-os-site`).
 - Criado `site/vercel.json` dedicado para servir arquivos estáticos (`index.html`, `sitemap.xml`, `robots.txt`) e validada resposta `200 OK` online para o Google Search Console.
+
+### 29/12/2026 — Vitrine Unificada do Ecossistema NEXORA (`ecossistema.html`)
+- Criada página unificada `site/ecossistema.html` apresentando os dois produtos comerciais (**NEXORA Estoque & Vendas** e **NEXORA OS**) com links diretos para teste grátis de 7 dias e atendimento WhatsApp (`(13) 97402-1809`).
+- Adicionado link **Outros Sistemas** no cabeçalho da landing page `site/index.html` e publicado novo deploy na Vercel.

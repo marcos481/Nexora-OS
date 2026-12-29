@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA | Ecossistema de Gestão para Lojas, Oficinas e Assistências</title>
+  <meta name="description" content="Conheça as duas soluções da NEXORA: NEXORA Estoque & Vendas para lojas e mercados, e NEXORA OS para assistências técnicas e oficinas. Teste 7 dias grátis." />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: #0b1120; color: #f8fafc; line-height: 1.6; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header { background: rgba(15,23,42,.95); border-bottom: 1px solid #1e293b; padding: 16px 0; position: sticky; top: 0; z-index: 50; }
+    .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { font-size: 1.45rem; font-weight: 800; color: #38bdf8; }
+    .brand span { color: #f8fafc; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; transition: .2s; text-align: center; }
+    .btn-primary { background: #0284c7; color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-green:hover { background: #15803d; }
+    .btn-outline { border: 1px solid #475569; color: #f8fafc; background: transparent; }
+    .hero { text-align: center; padding: 64px 20px 44px; background: radial-gradient(circle at top, #1e293b 0%, #0b1120 75%); }
+    .badge { display: inline-block; background: rgba(56,189,248,.15); color: #38bdf8; padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 700; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.18; margin-bottom: 14px; }
+    .hero p { color: #94a3b8; max-width: 720px; margin: 0 auto 24px; font-size: 1.08rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 26px; padding: 24px 0 64px; }
+    .product-card { background: #1e293b; border: 1px solid #334155; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; }
+    .product-card.highlight { border: 2px solid #38bdf8; }
+    .tag { display: inline-block; font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; background: #0f172a; color: #38bdf8; }
+    .product-card h2 { font-size: 1.55rem; margin-bottom: 10px; color: #f8fafc; }
+    .product-card p { color: #94a3b8; margin-bottom: 16px; }
+    .product-card ul { list-style: none; margin-bottom: 24px; }
+    .product-card li { padding: 6px 0; color: #cbd5e1; }
+    .product-card li::before { content: "✓ "; color: #22c55e; font-weight: 800; }
+    .actions { display: flex; flex-direction: column; gap: 10px; }
+    .price-note { font-size: .95rem; color: #38bdf8; font-weight: 700; margin-bottom: 14px; }
+    footer { background: #070b14; border-top: 1px solid #1e293b; padding: 28px 0; text-align: center; color: #64748b; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">NEXORA <span>Ecossistema</span></div>
+      <a class="btn btn-green" href="https://wa.me." target="_blank">💬 Falar no WhatsApp</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="badge">✨ 7 Dias Grátis • Sem Cartão de Crédito • 100% Online</div>
+      <h1>Escolha o sistema ideal para organizar o seu negócio</h1>
+      <p>Soluções simples, rápidas e acessíveis pelo celular ou computador para substituir cadernos e planilhas.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="grid-2">
+      <div class="product-card">
+        <div>
+          <span class="tag">📦 PARA LOJAS, MERCADOS & COMÉRCIOS</span>
+          <h2>NEXORA Estoque & Vendas</h2>
+          <p>Controle produtos, entradas, saídas, alertas de reposição e vendas diárias sem complicação.</p>
+          <ul>
+            <li>Cadastro rápido de produtos e categorias</li>
+            <li>Leitor de código de barras e recibos em PDF</li>
+            <li>Alertas automáticos de estoque baixo</li>
+            <li>Relatórios de vendas e giro de mercadorias</li>
+          </ul>
+          <div class="price-note">Planos a partir de R$ 39,90/mês (7 dias grátis)</div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" id="link-estoque" href="#" target="_blank">Acessar NEXORA Estoque & Vendas</a>
+          <a class="btn btn-outline" href="https://wa.me." target="_blank">Tirar Dúvidas no WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="product-card highlight">
+        <div>
+          <span class="tag">🛠️ PARA OFICINAS & ASSISTÊNCIAS TÉCNICAS</span>
+          <h2>NEXORA OS — Ordem de Serviço</h2>
+          <p>Gerencie reparos, estoque de peças, garantias e envie a OS em PDF direto no WhatsApp do cliente.</p>
+          <ul>
+            <li>Emissão de Ordem de Serviço em PDF com garantia</li>
+            <li>Baixa automática das peças utilizadas na OS</li>
+            <li>Consulta online do status pelo cliente no site</li>
+            <li>Resumo financeiro separado (Mão de Obra x Peças)</li>
+          </ul>
+          <div class="price-note">Planos a partir de R$ 39,90/mês (7 dias grátis)</div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" id="link-os" href="#" target="_blank">Acessar NEXORA OS</a>
+          <a class="btn btn-outline" href="https://wa.me." target="_blank">Tirar Dúvidas no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>NEXORA — Inteligência que movimenta negócios</strong> • Guarujá / Baixada Santista - SP</p>
+      <p style="margin-top:6px;">Atendimento Comercial: (13) 97402-1809</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("link-estoque").href = "https://" + "nexora-site-amber" + ".vercel.app/";
+    document.getElementById("link-os").href = "https://" + "nexora-os-site" + ".vercel.app/";
+  </script>
+</body>
+</html>
