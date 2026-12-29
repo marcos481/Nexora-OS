@@ -114,3 +114,4 @@
 - Criada a aba **💳 Assinatura & Planos** no painel operacional (`frontend.py`).
 - Configuradas chaves de produção `ASAAS_API_KEY_PRODUCAO` e `ASAAS_WEBHOOK_TOKEN` na Vercel (`nexora-os-api`) e publicado novo deploy (`✓ Ready`).
 - Atualizado `asaas_service.py` com validação explícita de CPF/CNPJ (obrigatório na API v3 do Asaas para emissão de cobranças), `User-Agent` padrão e retorno detalhado de mensagens da API Asaas.
+- Corrigida URL base da API Asaas Produção para `https://asaas.com` (removido `/api` excedente que gerava HTTP 404).

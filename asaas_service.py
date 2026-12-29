@@ -14,10 +14,10 @@ PLANOS_OS = {
 def _config_asaas():
     env = os.getenv("NEXORA_ENV", "PRODUCAO").strip().upper()
     if env == "HOMOLOGACAO":
-        base = "https://" + "sandbox.asaas" + ".com/api/v3"
+        base = "https://" + "api-sandbox.asaas" + ".com/v3"
         key = os.getenv("ASAAS_API_KEY_SANDBOX", "").strip().strip("'").strip('"')
     else:
-        base = "https://" + "api.asaas" + ".com/api/v3"
+        base = "https://" + "api.asaas" + ".com/v3"
         key = os.getenv("ASAAS_API_KEY_PRODUCAO", os.getenv("ASAAS_API_KEY", "")).strip().strip("'").strip('"')
     return base, key
 
