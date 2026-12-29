@@ -66,7 +66,7 @@ with st.sidebar:
     st.caption(f"Operador: {usuario.get('nome', '')}")
     menu = st.radio(
         "Menu",
-        ["📊 Painel Geral", "➕ Nova Ordem de Serviço", "📋 Gerenciar OS & PDF", "👥 Clientes", "🔩 Estoque de Peças", "💰 Caixa & Financeiro"],
+        ["📊 Painel Geral", "➕ Nova Ordem de Serviço", "📋 Gerenciar OS & PDF", "👥 Clientes", "🔩 Estoque de Peças", "💰 Caixa & Financeiro", "💳 Assinatura & Planos"],
     )
     st.divider()
     if st.button("Sair"):
@@ -400,3 +400,45 @@ elif menu == "💰 Caixa & Financeiro":
             st.info("Nenhuma Ordem de Serviço encontrada neste filtro.")
     except Exception as e:
         st.error(f"Erro ao carregar financeiro: {e}")
+
+elif menu == "💳 Assinatura & Planos":
+    st.title("💳 Assinatura & Planos NEXORA OS")
+    try:
+        ass = requests.get(f"{API_URL}/pagamentos/minha-assinatura", headers=headers_auth(), timeout=10).json()
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Plano Atual", str(ass.get("plano", "-")).upper())
+        c2.metric("Status", str(ass.get("status", "-")).upper())
+        c3.metric("Dias Restantes / Validade", f"{ass.get('dias_restantes', 0)} dias ({ass.get('data_fim', '-')})")
+    except Exception as e:
+        st.warning(f"Não foi possível consultar a assinatura agora: {e}")
+
+    st.divider()
+    st.subheader("🚀 Renovar ou Fazer Upgrade do Plano")
+    doc_pag = st.text_input("CPF ou CNPJ do responsável financeiro (opcional, recomendado para Boleto/Pix)")
+
+    col1, col2, col3 = st.columns(3)
+    opcoes = [
+        (col1, "essencial", "Oficina Essencial", "R$ 39,90 / mês", "OS ilimitadas, PDF com garantia e WhatsApp."),
+        (col2, "profissional", "Oficina Profissional", "R$ 59,90 / mês", "Tudo do Essencial + Estoque de Peças, Caixa e Consulta Online."),
+        (col3, "anual", "Plano Anual", "R$ 399,00 / ano", "Todos os recursos Profissionais com economia de R$ 319,80/ano."),
+    ]
+    for col, chave, titulo, preco, desc in opcoes:
+        with col:
+            st.markdown(f"### {titulo}")
+            st.markdown(f"**{preco}**")
+            st.caption(desc)
+            if st.button(f"Assinar {titulo}", key=f"btn_ass_{chave}", type="primary"):
+                with st.spinner("Gerando link seguro de pagamento..."):
+                    r = requests.post(
+                        f"{API_URL}/pagamentos/checkout",
+                        json={"plano": chave, "cpf_cnpj": doc_pag},
+                        headers=headers_auth(),
+                        timeout=20,
+                    )
+                    if r.status_code == 200:
+                        dados_p = r.json()
+                        st.success(f"Cobrança gerada! Vencimento: {dados_p.get('vencimento')}")
+                        if dados_p.get("invoice_url"):
+                            st.link_button("💳 Abrir Fatura Asaas (Pix / Cartão / Boleto)", dados_p["invoice_url"])
+                    else:
+                        st.error(r.json().get("detail", "Erro ao gerar cobrança."))

@@ -107,3 +107,8 @@
 - **API em Nuvem:** `https://vercel.app` conectada ao PostgreSQL definitivo (Neon).
 - **Site Comercial & Consulta Pública de OS:** `https://vercel.app` no ar com planos, 7 dias grátis, rastreamento UTM e WhatsApp.
 - **Painel Operacional Mobile/Web:** Publicado no Streamlit Community Cloud (`https://streamlit.app`) e validado em produção (cadastro de oficina, login, clientes, estoque de peças, emissão/edição de OS, geração de PDF com garantia e extrato financeiro).
+
+### 29/12/2026 — Integração Completa de Cobrança Recorrente Asaas
+- Criado `asaas_service.py` com suporte aos planos **Essencial (R$ 39,90/mês)**, **Profissional (R$ 59,90/mês)** e **Anual (R$ 399,00/ano)**, seleção automática de ambiente (`PRODUCAO` / `HOMOLOGACAO`) e geração de checkout Asaas.
+- Adicionados endpoints `GET /pagamentos/minha-assinatura`, `POST /pagamentos/checkout` e `POST /pagamentos/webhook/asaas` (com validação `hmac.compare_digest` via `asaas-access-token` e renovação automática da assinatura pela `externalReference`).
+- Criada a aba **💳 Assinatura & Planos** no painel operacional (`frontend.py`).

@@ -587,3 +587,87 @@ def editar_os_completa(os_id: int, dados: EditarOSCompletaReq, usuario: Usuario 
     ordem.valor_total = max(0.0, round(ordem.valor_mao_obra + ordem.valor_pecas - ordem.desconto, 2))
     db.commit()
     return {"mensagem": f"OS #{ordem.numero_os:04d} editada com sucesso!", "valor_total": ordem.valor_total}
+
+import hmac
+import os
+from fastapi import Header, Request
+from asaas_service import PLANOS_OS, criar_cobranca_asaas
+
+class CheckoutOSReq(BaseModel):
+    plano: str = "profissional"
+    cpf_cnpj: Optional[str] = None
+
+@app.get("/pagamentos/minha-assinatura")
+def minha_assinatura(usuario: Usuario = Depends(usuario_autenticado), db: Session = Depends(get_db)):
+    ass = db.query(Assinatura).filter(Assinatura.empresa_id == usuario.empresa_id).order_by(Assinatura.id.desc()).first()
+    if not ass:
+        return {"plano": "nenhum", "status": "inativo", "dias_restantes": 0, "data_fim": "-"}
+    dias = max(0, (ass.data_fim - datetime.utcnow()).days)
+    return {
+        "plano": ass.plano,
+        "status": "ativo" if ass.data_fim >= datetime.utcnow() else "expirado",
+        "valor": ass.valor,
+        "dias_restantes": dias,
+        "data_fim": ass.data_fim.strftime("%d/%m/%Y"),
+    }
+
+@app.post("/pagamentos/checkout")
+def iniciar_checkout_os(dados: CheckoutOSReq, usuario: Usuario = Depends(usuario_autenticado), db: Session = Depends(get_db)):
+    emp = db.query(Empresa).filter(Empresa.id == usuario.empresa_id).first()
+    try:
+        res = criar_cobranca_asaas(
+            empresa_id=usuario.empresa_id,
+            empresa_nome=emp.nome if emp else usuario.nome,
+            email=usuario.email,
+            cpf_cnpj=dados.cpf_cnpj or (emp.documento if emp else ""),
+            plano_key=dados.plano.strip().lower(),
+        )
+        return res
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.post("/pagamentos/webhook/asaas")
+async def webhook_asaas_os(
+    request: Request,
+    token: Optional[str] = Header(default=None, alias="asaas-access-token"),
+    db: Session = Depends(get_db),
+):
+    token_cfg = os.getenv("ASAAS_WEBHOOK_TOKEN", "").strip()
+    if not token_cfg or not token or not hmac.compare_digest(token, token_cfg):
+        raise HTTPException(status_code=401, detail="Webhook não autorizado.")
+
+    body = await request.json()
+    evento = body.get("event", "")
+    payment = body.get("payment") or {}
+    ref = payment.get("externalReference", "")
+
+    if evento in ("PAYMENT_RECEIVED", "PAYMENT_CONFIRMED") and ref.startswith("nexora_os|"):
+        partes = dict(item.split(":", 1) for item in ref.split("|")[1:] if ":" in item)
+        emp_id = int(partes.get("emp", 0))
+        plano_key = partes.get("plano", "profissional")
+        plano_info = PLANOS_OS.get(plano_key, PLANOS_OS["profissional"])
+
+        if emp_id > 0:
+            ass = db.query(Assinatura).filter(Assinatura.empresa_id == emp_id).order_by(Assinatura.id.desc()).first()
+            base_dt = ass.data_fim if (ass and ass.data_fim > datetime.utcnow()) else datetime.utcnow()
+            nova_fim = base_dt + timedelta(days=plano_info["dias"])
+            if ass:
+                ass.plano = plano_key
+                ass.status = "ativo"
+                ass.valor = plano_info["valor"]
+                ass.origem = "asaas_producao"
+                ass.data_fim = nova_fim
+            else:
+                db.add(Assinatura(
+                    empresa_id=emp_id,
+                    plano=plano_key,
+                    status="ativo",
+                    valor=plano_info["valor"],
+                    origem="asaas_producao",
+                    data_inicio=datetime.utcnow(),
+                    data_fim=nova_fim,
+                ))
+            db.commit()
+            return {"ok": True, "ativado": True, "empresa_id": emp_id, "plano": plano_key}
+
+    return {"ok": True, "ativado": False, "evento": evento}
