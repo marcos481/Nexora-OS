@@ -127,3 +127,6 @@
 ### 29/12/2026 — Vitrine Unificada do Ecossistema NEXORA (`ecossistema.html`)
 - Criada página unificada `site/ecossistema.html` apresentando os dois produtos comerciais (**NEXORA Estoque & Vendas** e **NEXORA OS**) com links diretos para teste grátis de 7 dias e atendimento WhatsApp (`(13) 97402-1809`).
 - Adicionado link **Outros Sistemas** no cabeçalho da landing page `site/index.html` e publicado novo deploy na Vercel.
+
+### 29/12/2026 — Estabilização de Reconexão PostgreSQL (Neon Cold Start)
+- Adicionados `connect_timeout=15` e `pool_recycle=280` em `database.py` para evitar falhas de login ou perda de sessão quando a instância gratuita do Neon sai do modo de hibernação.
