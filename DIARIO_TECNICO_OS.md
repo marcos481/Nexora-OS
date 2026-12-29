@@ -99,3 +99,4 @@
 
 ### 29/12/2026 — Normalização Automática da `DATABASE_URL` (Neon + Psycopg 3)
 - Atualizado `database.py` para limpar automaticamente prefixos `psql` ou aspas e converter `postgres://` / `postgresql://` para o driver `postgresql+psycopg://` exigido pelo SQLAlchemy 2.0 em produção na Vercel.
+- Reforçado parser de `DATABASE_URL` em `database.py` com extração via regex (`postgres(ql)://...`) e fallback seguro para evitar `ArgumentError` no startup serverless da Vercel.
