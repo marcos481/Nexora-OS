@@ -117,3 +117,6 @@
 - Corrigida URL base da API Asaas Produção para `https://asaas.com` (removido `/api` excedente que gerava HTTP 404).
 - Validada autenticação HTTP 200 com a chave exclusiva `NEXORA OS` na API v3 de produção do Asaas, salva sem caracteres residuais via `printf` no projeto `nexora-os-api` (`✓ Ready`).
 - Validado checkout real em produção no Asaas (`Fatura #1011128459`, Plano Oficina Essencial R$ 39,90) gerado diretamente pelo painel online do **NEXORA OS**.
+
+### 29/12/2026 — Verificação no Google Search Console (`nexora-os-site`)
+- Inserida meta tag de verificação `google-site-verification` (`sK8OL_GAxezAFBJH-i-_eykQu08VtTTiYWjyPl1XCAU`) em `site/index.html` e publicado novo deploy em produção na Vercel.
