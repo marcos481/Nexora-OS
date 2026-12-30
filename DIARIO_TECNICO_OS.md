@@ -143,3 +143,27 @@
 
 ### 30/12/2026 — Geração de Panfleto Comercial A4 com QR Codes Rastreáveis (UTM)
 - Gerado arquivo `panfleto_nexora_os_A4.pdf` pronto para impressão com o ícone oficial **NX OS**, benefícios, planos e 2 QR Codes (acesso direto aos 7 dias grátis com `utm_source=panfleto_guaruja` e atendimento WhatsApp `(13) 97402-1809`).
+
+
+
+## 📊 Métricas de Código (Atualizado em 30/12/2026 13:11)
+
+- **Total Geral de Linhas de Código:** **2.346 linhas** (Python. HTML. Shell/SQL)
+
+- **Arquivos Contabilizados:** 13 arquivos
+
+| Arquivo | Linhas |
+| :--- | ---: |
+| `main.py` | 759 |
+| `frontend.py` | 530 |
+| `site/index.html` | 365 |
+| `models.py` | 140 |
+| `simular_testes_nexora_os.py` | 115 |
+| `site/ecossistema.html` | 110 |
+| `asaas_service.py` | 78 |
+| `site/app.html` | 62 |
+| `site/termos.html` | 60 |
+| `auth.py` | 55 |
+| `database.py` | 37 |
+| `publicar_nexora.sh` | 28 |
+| `abrir_nexora_os.sh` | 7 |
