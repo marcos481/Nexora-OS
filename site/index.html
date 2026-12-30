@@ -342,7 +342,7 @@
         } else {
           box.style.background = "rgba(239,68,68,0.16)";
           box.style.color = "#fca5a5";
-          box.textContent = data.detail || "Não foi possível concluir o cadastro.";
+          box.textContent = Array.isArray(data.detail) ? data.detail.map(e => e.msg).join(" | ") : (data.detail || "Não foi possível concluir o cadastro.");
         }
       } catch (e) {
         box.style.display = "block";

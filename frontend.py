@@ -71,6 +71,7 @@ with st.sidebar:
             "🛡️ Solicitações LGPD"],
     )
     st.divider()
+    st.sidebar.link_button("🌐 Abrir Página Comercial NEXORA OS", "https://nexora-os-site.vercel.app", use_container_width=True)
     st.sidebar.markdown("[📜 Termos de Uso, Garantia e LGPD](https://nexora-os-site.vercel.app/termos.html)")
     if st.button("Sair"):
         st.session_state.token = None
