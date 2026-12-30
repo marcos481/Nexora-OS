@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA OS — Abrindo Aplicativo...</title>
+  <link rel="icon" type="image/svg+xml" href="/nexora-os-icon.svg" />
+  <link rel="apple-touch-icon" href="/nexora-os-icon-180.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="NEXORA OS" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: #0b1120; color: #f8fafc; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+    .card { max-width: 420px; width: 100%; background: #1e293b; border: 1px solid #334155; border-radius: 22px; padding: 32px 24px; box-shadow: 0 20px 45px rgba(0,0,0,.45); }
+    .app-icon { width: 104px; height: 104px; border-radius: 24px; margin: 0 auto 18px; display: block; box-shadow: 0 10px 25px rgba(2,132,199,.45); }
+    h1 { font-size: 1.55rem; margin-bottom: 8px; }
+    p { color: #94a3b8; font-size: .96rem; margin-bottom: 22px; line-height: 1.5; }
+    .btn { display: block; width: 100%; padding: 15px; border-radius: 12px; font-weight: 800; font-size: 1.05rem; text-decoration: none; margin-bottom: 12px; border: none; cursor: pointer; }
+    .btn-open { background: #0284c7; color: #fff; }
+    .btn-install { background: #16a34a; color: #fff; display: none; }
+    .tip { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 14px; font-size: .85rem; color: #cbd5e1; text-align: left; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="/nexora-os-icon-180.png" alt="Ícone NEXORA OS" class="app-icon" />
+    <h1>NEXORA OS</h1>
+    <p>Toque no botão abaixo para abrir o sistema da sua oficina ou salve o ícone direto na tela inicial do seu celular.</p>
+
+    <a id="btn-abrir-painel" href="#" class="btn btn-open">🚀 Entrar no Aplicativo Agora</a>
+    <button id="btn-instalar-pwa" class="btn btn-install">📲 Instalar Ícone na Tela Inicial</button>
+
+    <div class="tip">
+      <strong>Como fixar o ícone NX OS no celular:</strong><br/>
+      • <strong>Android (Chrome):</strong> Toque nos 3 pontinhos (⋮) → <em>"Adicionar à tela inicial"</em>.<br/>
+      • <strong>iPhone (Safari):</strong> Toque em Compartilhar (↑) → <em>"Adicionar à Tela de Início"</em>.
+    </div>
+  </div>
+
+  <script>
+    const painelUrl = "https://" + "nexora-os" + ".streamlit.app";
+    document.getElementById("btn-abrir-painel").href = painelUrl;
+
+    let deferredPrompt;
+    const btnInstall = document.getElementById("btn-instalar-pwa");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      btnInstall.style.display = "block";
+    });
+    btnInstall.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      btnInstall.style.display = "none";
+    });
+  </script>
+</body>
+</html>

@@ -1,9 +1,16 @@
 {
   "name": "NEXORA OS — Ordem de Serviço",
   "short_name": "NEXORA OS",
-  "start_url": "https://streamlit.app",
+  "start_url": "/app.html",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0b1120",
   "theme_color": "#0284c7",
-  "description": "Sistema inteligente de Ordens de Serviço, Estoque de Peças e Garantia."
+  "description": "Sistema inteligente de Ordens de Serviço, Estoque de Peças e Garantia.",
+  "icons": [
+    { "src": "/nexora-os-icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/nexora-os-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/nexora-os-icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
 }
