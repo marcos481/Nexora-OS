@@ -91,9 +91,10 @@ class AtualizarStatusOSReq(BaseModel):
     desconto: Optional[float] = None
 
 
-@app.get("/")
+@app.get("/", response_class=HTMLResponse)
 def raiz():
-    return RedirectResponse(url="https://nexora-os-site.vercel.app", status_code=302)
+    with open("site/index.html", encoding="utf-8") as f:
+        return f.read()
 
 @app.get("/health")
 def health():
