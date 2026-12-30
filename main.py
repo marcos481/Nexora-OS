@@ -1,3 +1,4 @@
+from fastapi.staticfiles import StaticFiles
 import io
 from datetime import datetime, timedelta
 from typing import List, Optional
@@ -762,3 +763,6 @@ def atualizar_solicitacao_lgpd(sol_id: int, dados: AtualizarSolicitacaoLGPDReq, 
 def pagina_termos_os():
     with open("site/termos.html", encoding="utf-8") as f:
         return f.read()
+
+
+app.mount("/", StaticFiles(directory="site", html=True), name="site_static")
