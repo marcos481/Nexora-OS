@@ -140,3 +140,6 @@
 
 ### 30/12/2026 — Validação Final do Ícone Oficial NX OS e Acesso Mobile
 - Validado em produção no smartphone o fluxo completo de instalação do ícone oficial **NX OS** (`site/app.html` + `manifest.json`) e abertura direta do painel operacional (`gbqeogrffxgcsg3qytdik9.streamlit.app`).
+
+### 30/12/2026 — Geração de Panfleto Comercial A4 com QR Codes Rastreáveis (UTM)
+- Gerado arquivo `panfleto_nexora_os_A4.pdf` pronto para impressão com o ícone oficial **NX OS**, benefícios, planos e 2 QR Codes (acesso direto aos 7 dias grátis com `utm_source=panfleto_guaruja` e atendimento WhatsApp `(13) 97402-1809`).
