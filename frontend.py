@@ -71,6 +71,7 @@ with st.sidebar:
             "🛡️ Solicitações LGPD"],
     )
     st.divider()
+    st.sidebar.markdown("[📜 Termos de Uso, Garantia e LGPD](https://vercel.app)")
     if st.button("Sair"):
         st.session_state.token = None
         st.session_state.usuario = None
