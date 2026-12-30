@@ -136,3 +136,4 @@
 - Adicionada **Barra Fixa Inferior Mobile** (*Bottom App Bar*) no `site/index.html` com acesso rápido em 1 toque para **7 Dias Grátis**, **Abrir App** e **WhatsApp**, além de `site/manifest.json` (PWA) e inputs `16px` sem zoom forçado.
 - Substituído o menu oculto da barra lateral por **Navegação Rápida no Topo** no `frontend.py`, com botões em largura total (`min-height: 46px`) e margens otimizadas para telas de smartphone.
 - Criado o símbolo oficial do aplicativo **NEXORA OS** (`site/nexora-os-icon.svg`, `site/nexora-os-icon-180.png`, `site/nexora-os-icon-512.png`) e a página instalável `site/app.html` para que os usuários salvem o ícone direto na tela inicial do celular e abram o sistema com 1 toque.
+- Atualizados todos os links do site comercial (`site/index.html`) e do instalador mobile (`site/app.html`) para o subdomínio oficial do **NEXORA OS** no Streamlit Cloud (`gbqeogrffxgcsg3qytdik9.streamlit.app`).
