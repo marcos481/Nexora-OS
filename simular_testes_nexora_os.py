@@ -14,7 +14,7 @@ client = TestClient(app)
 print("=== INICIANDO SIMULACAO COMPLETA — NEXORA OS ===\n")
 
 # 1. API e Termos
-assert client.get("/").status_code == 200
+assert client.get("/health").status_code == 200
 assert client.get("/termos.html").status_code == 200
 print("[OK] 1. API Online e Pagina de Termos/Garantia validada.")
 

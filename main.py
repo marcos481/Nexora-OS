@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 from typing import List, Optional
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
@@ -93,6 +93,10 @@ class AtualizarStatusOSReq(BaseModel):
 
 @app.get("/")
 def raiz():
+    return RedirectResponse(url="https://nexora-os-site.vercel.app", status_code=302)
+
+@app.get("/health")
+def health():
     return {"sistema": "NEXORA OS", "status": "online", "versao": "1.0.0"}
 
 
