@@ -71,7 +71,7 @@ with st.sidebar:
             "🛡️ Solicitações LGPD"],
     )
     st.divider()
-    st.sidebar.markdown("[📜 Termos de Uso, Garantia e LGPD](https://nexora-site-amber.vercel.app/termos.html)")
+    st.sidebar.markdown("[📜 Termos de Uso, Garantia e LGPD](https://nexora-os-api.vercel.app/termos.html)")
     if st.button("Sair"):
         st.session_state.token = None
         st.session_state.usuario = None
