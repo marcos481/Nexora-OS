@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 from typing import List, Optional
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import HTMLResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
@@ -751,3 +751,9 @@ def atualizar_solicitacao_lgpd(sol_id: int, dados: AtualizarSolicitacaoLGPDReq, 
     sol.atualizado_em = datetime.utcnow()
     db.commit()
     return {"mensagem": "Solicitação atualizada com sucesso."}
+
+
+@app.get("/termos.html", response_class=HTMLResponse)
+def pagina_termos_os():
+    with open("site/termos.html", encoding="utf-8") as f:
+        return f.read()
