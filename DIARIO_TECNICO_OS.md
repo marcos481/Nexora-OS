@@ -131,3 +131,7 @@
 ### 29/12/2026 — Estabilização de Reconexão PostgreSQL (Neon Cold Start)
 - Adicionados `connect_timeout=15` e `pool_recycle=280` em `database.py` para evitar falhas de login ou perda de sessão quando a instância gratuita do Neon sai do modo de hibernação.
 - Validada conexão definitiva em produção com o banco **PostgreSQL Neon** (`driver: postgresql+psycopg`) no projeto `nexora-os-api` e removida rota temporária de diagnóstico.
+
+### 30/12/2026 — Otimização Completa de Experiência Mobile (Site Comercial & Painel)
+- Adicionada **Barra Fixa Inferior Mobile** (*Bottom App Bar*) no `site/index.html` com acesso rápido em 1 toque para **7 Dias Grátis**, **Abrir App** e **WhatsApp**, além de `site/manifest.json` (PWA) e inputs `16px` sem zoom forçado.
+- Substituído o menu oculto da barra lateral por **Navegação Rápida no Topo** no `frontend.py`, com botões em largura total (`min-height: 46px`) e margens otimizadas para telas de smartphone.

@@ -41,10 +41,50 @@
     .lista { list-style: none; margin: 16px 0 24px; color: #cbd5e1; font-size: 0.94rem; }
     .lista li { margin-bottom: 8px; }
     footer { border-top: 1px solid #1e293b; padding: 32px 0; text-align: center; color: #64748b; font-size: 0.9rem; }
+
+    /* Otimizacao Mobile & Bottom Bar */
+    input, select, textarea, button { font-size: 16px !important; }
+    .mobile-bottom-bar { display: none; }
+    @media (max-width: 768px) {
+      body { padding-bottom: 76px; }
+      header { padding: 12px 0; }
+      .nav { justify-content: center; text-align: center; }
+      .nav-links { gap: 10px; justify-content: center; width: 100%; font-size: 0.92rem; }
+      .hero { padding: 42px 16px 36px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; padding: 15px 18px; font-size: 1.05rem; }
+      .mobile-bottom-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 6px;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(15, 23, 42, 0.98);
+        border-top: 1px solid #334155;
+        padding: 8px 10px;
+        z-index: 999;
+        backdrop-filter: blur(8px);
+      }
+      .mobile-bottom-bar a {
+        text-align: center;
+        padding: 10px 4px;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-decoration: none;
+        color: #fff;
+      }
+    }
+
   </style>
   <meta property="og:title" content="NEXORA OS | Sistema de Ordem de Serviço para Oficinas e Assistências" />
   <meta property="og:description" content="Emita Ordens de Serviço em PDF com garantia, dê baixa automática nas peças e avise clientes pelo WhatsApp. Teste 7 dias grátis." />
   <meta property="og:type" content="website" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
 </head>
 <body>
   <header>
@@ -311,5 +351,12 @@
       btn.textContent = "Criar Minha Conta Grátis";
     }
   </script>
+
+  <nav class="mobile-bottom-bar" aria-label="Acesso rápido no celular">
+    <a href="#cadastro" style="background:#0284c7;">🚀 7 Dias Grátis</a>
+    <a href="https://streamlit.app" target="_blank" style="background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;">🔐 Abrir App</a>
+    <a href="https://wa.me." target="_blank" style="background:#16a34a;">💬 WhatsApp</a>
+  </nav>
+
 </body>
 </html>
