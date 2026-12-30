@@ -5,6 +5,7 @@ import streamlit as st
 
 API_URL = os.getenv("NEXORA_OS_API_URL", "https://nexora-os-api.vercel.app").rstrip("/")
 
+st.markdown('<meta name="google" content="notranslate"><style>html, body { translate: no; }</style>', unsafe_allow_html=True)
 st.set_page_config(page_title="NEXORA OS | Gestão de Ordens de Serviço", page_icon="🛠️", layout="wide")
 
 if "token" not in st.session_state:
@@ -66,7 +67,8 @@ with st.sidebar:
     st.caption(f"Operador: {usuario.get('nome', '')}")
     menu = st.radio(
         "Menu",
-        ["📊 Painel Geral", "➕ Nova Ordem de Serviço", "📋 Gerenciar OS & PDF", "👥 Clientes", "🔩 Estoque de Peças", "💰 Caixa & Financeiro", "💳 Assinatura & Planos"],
+        ["📊 Painel Geral", "➕ Nova Ordem de Serviço", "📋 Gerenciar OS & PDF", "👥 Clientes", "🔩 Estoque de Peças", "💰 Caixa & Financeiro", "💳 Assinatura & Planos",
+            "🛡️ Solicitações LGPD"],
     )
     st.divider()
     if st.button("Sair"):
@@ -442,3 +444,85 @@ elif menu == "💳 Assinatura & Planos":
                             st.link_button("💳 Abrir Fatura Asaas (Pix / Cartão / Boleto)", dados_p["invoice_url"])
                     else:
                         st.error(r.json().get("detail", "Erro ao gerar cobrança."))
+
+
+elif menu == "🛡️ Solicitações LGPD":
+    st.title("🛡️ Solicitações LGPD (Lei 13.709/2018)")
+    st.caption("Registre e acompanhe pedidos de acesso, correção ou exclusão de dados de clientes da oficina.")
+
+    with st.form("form_nova_solicitacao_lgpd_os", clear_on_submit=True):
+        st.subheader("➕ Registrar nova solicitação")
+        c1, c2 = st.columns(2)
+        titular_nome = c1.text_input("Nome completo do titular *")
+        titular_email = c2.text_input("E-mail do titular (opcional)")
+        tipo_sol = st.selectbox(
+            "Tipo de solicitação",
+            ["acesso_dados", "correcao_dados", "exclusao_dados", "revogacao_consentimento", "outro"],
+            format_func=lambda x: {
+                "acesso_dados": "Acesso / Cópia dos dados",
+                "correcao_dados": "Correção de dados cadastrais",
+                "exclusao_dados": "Exclusão / Anonimização de dados",
+                "revogacao_consentimento": "Revogação de consentimento",
+                "outro": "Outra solicitação LGPD",
+            }.get(x, x),
+        )
+        desc_sol = st.text_area("Detalhes da solicitação (opcional)")
+        if st.form_submit_button("Registrar solicitação LGPD", type="primary"):
+            if not titular_nome.strip():
+                st.warning("Informe o nome do titular.")
+            else:
+                try:
+                    r = requests.post(
+                        f"{API_URL}/lgpd/solicitacoes",
+                        headers=headers,
+                        json={
+                            "titular_nome": titular_nome.strip(),
+                            "titular_email": titular_email.strip() or None,
+                            "tipo_solicitacao": tipo_sol,
+                            "descricao": desc_sol.strip() or None,
+                        },
+                        timeout=20,
+                    )
+                    if r.status_code == 200:
+                        st.success(f"Solicitação registrada! Protocolo: {r.json().get('protocolo')}")
+                        st.rerun()
+                    else:
+                        st.error(f"Erro ao registrar: {r.text}")
+                except Exception as e:
+                    st.error(f"Falha de comunicação: {e}")
+
+    st.divider()
+    st.subheader("📋 Solicitações registradas")
+    try:
+        r_list = requests.get(f"{API_URL}/lgpd/solicitacoes", headers=headers, timeout=20)
+        if r_list.status_code == 200:
+            lista = r_list.json().get("solicitacoes", [])
+            if not lista:
+                st.info("Nenhuma solicitação LGPD registrada até o momento.")
+            else:
+                for item in lista:
+                    with st.expander(f"{item['protocolo']} — {item['titular_nome']} ({item['status'].upper()})"):
+                        st.write(f"**Tipo:** {item['tipo_solicitacao']} | **Data:** {item['criado_em']}")
+                        st.write(f"**E-mail:** {item.get('titular_email') or 'Não informado'}")
+                        st.write(f"**Descrição:** {item.get('descricao') or 'Sem observações adicionais'}")
+                        novo_st = st.selectbox(
+                            "Atualizar status",
+                            ["em_analise", "aguardando_titular", "concluida", "indeferida"],
+                            index=["em_analise", "aguardando_titular", "concluida", "indeferida"].index(item["status"]) if item["status"] in ["em_analise", "aguardando_titular", "concluida", "indeferida"] else 0,
+                            key=f"st_lgpd_{item['id']}",
+                        )
+                        obs_lgpd = st.text_input("Parecer / Observação de atendimento", value=item.get("observacao") or "", key=f"obs_lgpd_{item['id']}")
+                        if st.button("Salvar andamento", key=f"btn_lgpd_{item['id']}"):
+                            r_up = requests.patch(
+                                f"{API_URL}/lgpd/solicitacoes/{item['id']}",
+                                headers=headers,
+                                json={"status": novo_st, "observacao": obs_lgpd},
+                                timeout=20,
+                            )
+                            if r_up.status_code == 200:
+                                st.success("Andamento atualizado!")
+                                st.rerun()
+                            else:
+                                st.error("Erro ao atualizar status.")
+    except Exception as e:
+        st.error(f"Erro ao carregar solicitações LGPD: {e}")

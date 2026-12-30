@@ -122,3 +122,19 @@ class Assinatura(Base):
     origem = Column(String(60), default="teste_gratuito", nullable=False)
     data_inicio = Column(DateTime, default=datetime.utcnow, nullable=False)
     data_fim = Column(DateTime, nullable=False)
+
+
+class SolicitacaoLGPD(Base):
+    __tablename__ = "solicitacoes_lgpd"
+
+    id = Column(Integer, primary_key=True, index=True)
+    empresa_id = Column(Integer, ForeignKey("empresas.id"), nullable=False, index=True)
+    protocolo = Column(String(40), unique=True, nullable=False, index=True)
+    titular_nome = Column(String(150), nullable=False)
+    titular_email = Column(String(150), nullable=True)
+    tipo_solicitacao = Column(String(40), nullable=False)
+    descricao = Column(Text, nullable=True)
+    status = Column(String(30), default="em_analise", nullable=False)
+    observacao = Column(Text, nullable=True)
+    criado_em = Column(DateTime, default=datetime.utcnow, nullable=False)
+    atualizado_em = Column(DateTime, default=datetime.utcnow, nullable=False)

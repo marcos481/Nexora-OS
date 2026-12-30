@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 
 from auth import criar_hash_senha, criar_token_acesso, usuario_autenticado, verificar_senha
 from database import Base, engine, get_db
-from models import Assinatura, Cliente, Empresa, ItemOS, OrdemServico, PecaEstoque, Usuario
+from models import Assinatura, SolicitacaoLGPD, Cliente, Empresa, ItemOS, OrdemServico, PecaEstoque, Usuario
 
 Base.metadata.create_all(bind=engine)
 
@@ -418,13 +418,22 @@ def gerar_pdf_os(os_id: int, usuario: Usuario = Depends(usuario_autenticado), db
     c.setFont("Helvetica-Bold", 11)
     c.drawRightString(largura - 16 * mm, y, f"TOTAL DA OS: R$ {ordem.valor_total:.2f}")
 
-    y -= 12 * mm
+    y -= 10 * mm
+    c.setFillColor(colors.HexColor("#0f172a"))
     c.setFont("Helvetica-Bold", 10)
-    c.drawString(16 * mm, y, f"GARANTIA: {ordem.garantia_dias} dias sobre o serviço executado e peças substituídas.")
+    c.drawString(16 * mm, y, f"5. TERMO DE GARANTIA E CONDIÇÕES DO SERVIÇO ({ordem.garantia_dias} DIAS)")
     y -= 5 * mm
-    c.setFont("Helvetica", 8.5)
-    c.setFillColor(colors.HexColor("#475569"))
-    c.drawString(16 * mm, y, "A garantia não cobre mau uso, queda, contato com líquidos ou violação do lacre técnico.")
+    c.setFont("Helvetica", 8.2)
+    c.setFillColor(colors.HexColor("#334155"))
+    clausulas = [
+        f"• Prazo: Garantia de {ordem.garantia_dias} dias corridos a partir da entrega, cobrindo defeitos no serviço executado e nas peças substituídas.",
+        "• Exclusões: Não cobre mau uso, quedas, impacto, oxidação/líquidos, descarga elétrica, violação de lacre ou intervenção de terceiros.",
+        "• Dados e Backup: A oficina não se responsabiliza por perda de arquivos/dados armazenados no equipamento; recomenda-se backup prévio.",
+        "• Retirada: Equipamentos não retirados em até 90 dias após a conclusão poderão sofrer cobrança de guarda ou destinação legal."
+    ]
+    for cl in clausulas:
+        c.drawString(16 * mm, y, cl[:118])
+        y -= 4.3 * mm
 
     y -= 18 * mm
     c.setStrokeColor(colors.HexColor("#64748b"))
@@ -671,3 +680,74 @@ async def webhook_asaas_os(
             return {"ok": True, "ativado": True, "empresa_id": emp_id, "plano": plano_key}
 
     return {"ok": True, "ativado": False, "evento": evento}
+
+
+class CriarSolicitacaoLGPDReq(BaseModel):
+    titular_nome: str
+    titular_email: Optional[str] = None
+    tipo_solicitacao: str
+    descricao: Optional[str] = None
+
+
+class AtualizarSolicitacaoLGPDReq(BaseModel):
+    status: str
+    observacao: Optional[str] = None
+
+
+@app.get("/lgpd/solicitacoes")
+def listar_solicitacoes_lgpd(usuario: Usuario = Depends(usuario_autenticado), db: Session = Depends(get_db)):
+    itens = (
+        db.query(SolicitacaoLGPD)
+        .filter(SolicitacaoLGPD.empresa_id == usuario.empresa_id)
+        .order_by(SolicitacaoLGPD.id.desc())
+        .all()
+    )
+    return {
+        "solicitacoes": [
+            {
+                "id": s.id,
+                "protocolo": s.protocolo,
+                "titular_nome": s.titular_nome,
+                "titular_email": s.titular_email,
+                "tipo_solicitacao": s.tipo_solicitacao,
+                "descricao": s.descricao,
+                "status": s.status,
+                "observacao": s.observacao,
+                "criado_em": s.criado_em.strftime("%d/%m/%Y %H:%M"),
+            }
+            for s in itens
+        ]
+    }
+
+
+@app.post("/lgpd/solicitacoes")
+def criar_solicitacao_lgpd(dados: CriarSolicitacaoLGPDReq, usuario: Usuario = Depends(usuario_autenticado), db: Session = Depends(get_db)):
+    if not dados.titular_nome.strip():
+        raise HTTPException(status_code=400, detail="Informe o nome do titular.")
+    prot = f"LGPD-{usuario.empresa_id}-{int(datetime.utcnow().timestamp())}"
+    nova = SolicitacaoLGPD(
+        empresa_id=usuario.empresa_id,
+        protocolo=prot,
+        titular_nome=dados.titular_nome.strip(),
+        titular_email=dados.titular_email.strip() if dados.titular_email else None,
+        tipo_solicitacao=dados.tipo_solicitacao.strip(),
+        descricao=dados.descricao.strip() if dados.descricao else None,
+        status="em_analise",
+    )
+    db.add(nova)
+    db.commit()
+    db.refresh(nova)
+    return {"mensagem": "Solicitação LGPD registrada.", "protocolo": nova.protocolo, "id": nova.id}
+
+
+@app.patch("/lgpd/solicitacoes/{sol_id}")
+def atualizar_solicitacao_lgpd(sol_id: int, dados: AtualizarSolicitacaoLGPDReq, usuario: Usuario = Depends(usuario_autenticado), db: Session = Depends(get_db)):
+    sol = db.query(SolicitacaoLGPD).filter(SolicitacaoLGPD.id == sol_id, SolicitacaoLGPD.empresa_id == usuario.empresa_id).first()
+    if not sol:
+        raise HTTPException(status_code=404, detail="Solicitação não encontrada.")
+    sol.status = dados.status.strip()
+    if dados.observacao is not None:
+        sol.observacao = dados.observacao.strip() or None
+    sol.atualizado_em = datetime.utcnow()
+    db.commit()
+    return {"mensagem": "Solicitação atualizada com sucesso."}
