@@ -3,6 +3,7 @@ name: CI/CD Cloud - NEXORA OS
 on:
   push:
     branches: [ "main" ]
+  workflow_dispatch:
   pull_request:
     branches: [ "main" ]
 
