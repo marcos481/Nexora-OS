@@ -72,6 +72,22 @@ with st.sidebar:
     )
     st.divider()
     st.sidebar.link_button("🌐 Abrir Página Comercial NEXORA OS", "https://nexora-os-site.vercel.app", use_container_width=True)
+    
+    st.sidebar.markdown("---")
+    with st.sidebar.expander("📲 Relatório Diário no Telegram"):
+        st.caption("Receba todo dia às 20h o resumo de OS, faturamento e estoque baixo.")
+        if st.button("Carregar Chat ID atual", key="btn_load_tg_os"):
+            r_tg = api_request("GET", "/empresa/telegram")
+            if r_tg and r_tg.status_code == 200:
+                st.session_state["tg_chat_os"] = r_tg.json().get("telegram_chat_id") or ""
+        novo_chat_os = st.text_input("Seu Chat ID do Telegram", value=st.session_state.get("tg_chat_os", ""), placeholder="Ex: 8258022668", key="inp_tg_os")
+        if st.button("Salvar Telegram", key="btn_save_tg_os", use_container_width=True):
+            r_sv = api_request("PATCH", "/empresa/telegram", json={"telegram_chat_id": novo_chat_os})
+            if r_sv and r_sv.status_code == 200:
+                st.success("Telegram salvo!")
+            else:
+                st.error("Erro ao salvar Chat ID.")
+
     st.sidebar.markdown("[📜 Termos de Uso, Garantia e LGPD](https://nexora-os-site.vercel.app/termos.html)")
     if st.button("Sair"):
         st.session_state.token = None
