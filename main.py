@@ -779,13 +779,13 @@ class TelegramConfigReq(BaseModel):
 
 
 @app.get("/empresa/telegram")
-def obter_telegram_empresa(usuario: Usuario = Depends(get_usuario_atual), db: Session = Depends(get_db)):
+def obter_telegram_empresa(usuario: Usuario = Depends(get_current_user), db: Session = Depends(get_db)):
     emp = db.query(Empresa).filter(Empresa.id == usuario.empresa_id).first()
     return {"telegram_chat_id": emp.telegram_chat_id if emp else None}
 
 
 @app.patch("/empresa/telegram")
-def salvar_telegram_empresa(dados: TelegramConfigReq, usuario: Usuario = Depends(get_usuario_atual), db: Session = Depends(get_db)):
+def salvar_telegram_empresa(dados: TelegramConfigReq, usuario: Usuario = Depends(get_current_user), db: Session = Depends(get_db)):
     emp = db.query(Empresa).filter(Empresa.id == usuario.empresa_id).first()
     if not emp:
         raise HTTPException(status_code=404, detail="Empresa não encontrada.")
