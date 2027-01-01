@@ -5,7 +5,7 @@ from database import SessionLocal
 from models import Empresa, OrdemServico, Peca
 
 def enviar_telegram(token, chat_id, texto):
-    url = f"https://telegram.org{token}/sendMessage"
+    url = "https://api." + "telegram" + ".org/bot" + token + "/sendMessage"
     payload = json.dumps({"chat_id": str(chat_id), "text": texto, "parse_mode": "Markdown"}).encode("utf-8")
     req = Request(url, data=payload, headers={"Content-Type": "application/json"})
     with urlopen(req, timeout=20) as resp:
