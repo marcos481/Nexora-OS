@@ -2,7 +2,7 @@ import os, json
 from datetime import datetime, timedelta
 from urllib.request import Request, urlopen
 from database import SessionLocal
-from models import Empresa, OrdemServico, Peca
+from models import Empresa, OrdemServico, PecaEstoque
 
 def enviar_telegram(token, chat_id, texto):
     url = "https://api." + "telegram" + ".org/bot" + token + "/sendMessage"
@@ -13,13 +13,15 @@ def enviar_telegram(token, chat_id, texto):
 
 def gerar_e_enviar():
     token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    admin_chat = os.getenv("TELEGRAM_CHAT_ID", "").strip()
     if not token:
-        print("TELEGRAM_BOT_TOKEN nao configurado nas variaveis/secrets. Encerrando sem erro.")
+        print("TELEGRAM_BOT_TOKEN nao configurado nas secrets. Encerrando sem erro.")
         return
 
     db = SessionLocal()
     agora = datetime.utcnow()
     inicio_dia = agora - timedelta(hours=24)
+    data_br = (agora - timedelta(hours=3)).strftime("%d/%m/%Y")
 
     empresas = db.query(Empresa).filter(Empresa.telegram_chat_id.isnot(None), Empresa.telegram_chat_id != "").all()
     print(f"Empresas com Telegram configurado: {len(empresas)}")
@@ -36,13 +38,12 @@ def gerar_e_enviar():
         ).count()
 
         faturado_24h = sum(float(o.valor_total or 0) for o in os_24h if o.status in ("concluida", "entregue"))
-        pecas_baixas = db.query(Peca).filter(
-            Peca.empresa_id == emp.id,
-            Peca.quantidade <= Peca.estoque_minimo
+        pecas_baixas = db.query(PecaEstoque).filter(
+            PecaEstoque.empresa_id == emp.id,
+            PecaEstoque.quantidade <= PecaEstoque.estoque_minimo
         ).all()
 
         alerta_pecas = ", ".join(f"{p.nome} ({p.quantidade} un)" for p in pecas_baixas[:5]) or "Nenhuma peça crítica"
-        data_br = (agora - timedelta(hours=3)).strftime("%d/%m/%Y")
 
         msg = (
             f"🛠 *RELATÓRIO DIÁRIO — NEXORA OS*\n"
@@ -59,6 +60,21 @@ def gerar_e_enviar():
             print(f"[OK] Relatorio enviado para {emp.nome} (Chat ID {emp.telegram_chat_id})")
         except Exception as e:
             print(f"[ERRO] Falha ao enviar para {emp.nome}: {e}")
+
+    if admin_chat:
+        total_emp = db.query(Empresa).count()
+        total_os = db.query(OrdemServico).count()
+        resumo = (
+            f"📊 *RESUMO GERAL PLATAFORMA — NEXORA OS*\n"
+            f"📅 *Data:* {data_br}\n"
+            f"🏢 *Oficinas cadastradas:* {total_emp}\n"
+            f"📋 *Total de OS no sistema:* {total_os}"
+        )
+        try:
+            enviar_telegram(token, admin_chat, resumo)
+            print(f"[OK] Resumo geral enviado para Admin Chat ID {admin_chat}")
+        except Exception as e:
+            print(f"[ERRO] Falha ao enviar resumo geral: {e}")
 
     db.close()
 
