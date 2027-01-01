@@ -170,3 +170,7 @@
 
 ### 01/01/2027 — Relatórios Diários Automáticos no Telegram (NEXORA OS & Estoque)
 - Configurados `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` nos Secrets do GitHub Actions para ambos os repositórios (`marcos481/Nexora-OS` e `marcos481/nexora`), com disparo diário automático às **20h00 (Brasília / 23h UTC)** e validação real entregue no Telegram.
+
+### 01/01/2027 — Integração Visual do Relatório Telegram no Painel e na Página Comercial
+- Adicionada rota `POST /empresa/telegram` em `main.py` com disparo imediato de mensagem de boas-vindas/teste.
+- Incluída seção **📲 Relatório Diário Automático no Telegram (20h)** no painel operacional (`frontend.py`) e card de destaque na landing page (`site/index.html`).
