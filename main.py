@@ -795,3 +795,34 @@ def salvar_telegram_empresa(dados: TelegramConfigReq, usuario: Usuario = Depends
 
 
 app.mount("/", StaticFiles(directory="site", html=True), name="site_static")
+
+
+class TelegramConfigIn(BaseModel):
+    telegram_chat_id: str
+
+@app.post("/empresa/telegram")
+def configurar_telegram_empresa(
+    dados: TelegramConfigIn,
+    db: Session = Depends(get_db),
+    usuario: Usuario = Depends(obter_usuario_atual),
+):
+    emp = db.query(Empresa).filter(Empresa.id == usuario.empresa_id).first()
+    if not emp:
+        raise HTTPException(status_code=404, detail="Oficina não encontrada.")
+    cid = (dados.telegram_chat_id or "").strip()
+    emp.telegram_chat_id = cid
+    db.commit()
+
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    testado = False
+    if cid and token:
+        try:
+            import json as _json
+            from urllib.request import Request as _Req, urlopen as _url
+            u = "https://api." + "telegram" + ".org/bot" + token + "/sendMessage"
+            msg = f"✅ *NEXORA OS Conectado!*\n🏢 Oficina: *{emp.nome}*\nVocê receberá aqui todos os dias às 20h o resumo de OS, faturamento e estoque crítico."
+            _url(_Req(u, data=_json.dumps({"chat_id": cid, "text": msg, "parse_mode": "Markdown"}).encode(), headers={"Content-Type": "application/json"}), timeout=10)
+            testado = True
+        except Exception:
+            pass
+    return {"mensagem": "Chat ID salvo com sucesso!", "testado": testado}
