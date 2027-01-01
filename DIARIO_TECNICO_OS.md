@@ -167,3 +167,6 @@
 | `database.py` | 37 |
 | `publicar_nexora.sh` | 28 |
 | `abrir_nexora_os.sh` | 7 |
+
+### 01/01/2027 — Relatórios Diários Automáticos no Telegram (NEXORA OS & Estoque)
+- Configurados `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` nos Secrets do GitHub Actions para ambos os repositórios (`marcos481/Nexora-OS` e `marcos481/nexora`), com disparo diário automático às **20h00 (Brasília / 23h UTC)** e validação real entregue no Telegram.
