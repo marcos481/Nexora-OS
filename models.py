@@ -21,6 +21,7 @@ class Empresa(Base):
     documento = Column(String(30), nullable=True)
     telefone_whatsapp = Column(String(30), nullable=True)
     endereco = Column(String(250), nullable=True)
+    telegram_chat_id = Column(String(60), nullable=True)
     criado_em = Column(DateTime, default=datetime.utcnow, nullable=False)
 
 

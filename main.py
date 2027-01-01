@@ -10,7 +10,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
-from sqlalchemy import func
+from sqlalchemy import text, func
 from sqlalchemy.orm import Session
 
 from auth import criar_hash_senha, criar_token_acesso, usuario_autenticado, verificar_senha
@@ -18,6 +18,13 @@ from database import Base, engine, get_db
 from models import Assinatura, SolicitacaoLGPD, Cliente, Empresa, ItemOS, OrdemServico, PecaEstoque, Usuario
 
 Base.metadata.create_all(bind=engine)
+
+try:
+    with engine.begin() as _conn:
+        _conn.execute(text("ALTER TABLE empresas ADD COLUMN IF NOT EXISTS telegram_chat_id VARCHAR(60)"))
+except Exception:
+    pass
+
 
 app = FastAPI(title="NEXORA OS API", version="1.0.0")
 app.add_middleware(
@@ -763,6 +770,28 @@ def atualizar_solicitacao_lgpd(sol_id: int, dados: AtualizarSolicitacaoLGPDReq, 
 def pagina_termos_os():
     with open("site/termos.html", encoding="utf-8") as f:
         return f.read()
+
+
+
+
+class TelegramConfigReq(BaseModel):
+    telegram_chat_id: Optional[str] = None
+
+
+@app.get("/empresa/telegram")
+def obter_telegram_empresa(usuario: Usuario = Depends(get_usuario_atual), db: Session = Depends(get_db)):
+    emp = db.query(Empresa).filter(Empresa.id == usuario.empresa_id).first()
+    return {"telegram_chat_id": emp.telegram_chat_id if emp else None}
+
+
+@app.patch("/empresa/telegram")
+def salvar_telegram_empresa(dados: TelegramConfigReq, usuario: Usuario = Depends(get_usuario_atual), db: Session = Depends(get_db)):
+    emp = db.query(Empresa).filter(Empresa.id == usuario.empresa_id).first()
+    if not emp:
+        raise HTTPException(status_code=404, detail="Empresa não encontrada.")
+    emp.telegram_chat_id = (dados.telegram_chat_id or "").strip() or None
+    db.commit()
+    return {"mensagem": "Chat ID do Telegram atualizado com sucesso.", "telegram_chat_id": emp.telegram_chat_id}
 
 
 app.mount("/", StaticFiles(directory="site", html=True), name="site_static")
