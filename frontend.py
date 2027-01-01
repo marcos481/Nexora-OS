@@ -77,12 +77,12 @@ with st.sidebar:
     with st.sidebar.expander("📲 Relatório Diário no Telegram"):
         st.caption("Receba todo dia às 20h o resumo de OS, faturamento e estoque baixo.")
         if st.button("Carregar Chat ID atual", key="btn_load_tg_os"):
-            r_tg = api_request("GET", "/empresa/telegram")
+            r_tg = api_get("/empresa/telegram")
             if r_tg and r_tg.status_code == 200:
                 st.session_state["tg_chat_os"] = r_tg.json().get("telegram_chat_id") or ""
         novo_chat_os = st.text_input("Seu Chat ID do Telegram", value=st.session_state.get("tg_chat_os", ""), placeholder="Ex: 8258022668", key="inp_tg_os")
         if st.button("Salvar Telegram", key="btn_save_tg_os", use_container_width=True):
-            r_sv = api_request("PATCH", "/empresa/telegram", json={"telegram_chat_id": novo_chat_os})
+            r_sv = api_post("/empresa/telegram", json={"telegram_chat_id": novo_chat_os})
             if r_sv and r_sv.status_code == 200:
                 st.success("Telegram salvo!")
             else:
