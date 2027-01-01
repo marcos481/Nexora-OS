@@ -873,7 +873,7 @@ def ativar_telegram_automatico(
             cid = str(c)
             break
     if not cid:
-        raise HTTPException(status_code=400, detail="Nenhuma mensagem recente encontrada. Abra o bot no Telegram, envie 'Oi' e clique novamente.")
+        raise HTTPException(status_code=400, detail="Abra o bot no Telegram, envie 'Oi' agora mesmo e clique em Ativar novamente (ou digite seu ID numérico no campo abaixo).")
 
     emp.telegram_chat_id = cid
     db.commit()
