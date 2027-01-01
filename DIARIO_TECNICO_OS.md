@@ -174,3 +174,4 @@
 ### 01/01/2027 — Integração Visual do Relatório Telegram no Painel e na Página Comercial
 - Adicionada rota `POST /empresa/telegram` em `main.py` com disparo imediato de mensagem de boas-vindas/teste.
 - Incluída seção **📲 Relatório Diário Automático no Telegram (20h)** no painel operacional (`frontend.py`) e card de destaque na landing page (`site/index.html`).
+- Melhorada a experiência de ativação do Telegram no Painel (`frontend.py`) com detecção automática em 2 cliques (`/empresa/telegram/auto`) sem exigir digitação de Chat ID, e adicionado cartão de destaque nos recursos e planos da página comercial (`site/index.html`).

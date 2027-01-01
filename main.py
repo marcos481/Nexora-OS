@@ -825,4 +825,63 @@ def configurar_telegram_empresa(
     return {"mensagem": "Chat ID salvo com sucesso!", "testado": testado}
 
 
+
+@app.get("/empresa/telegram/info")
+def info_bot_telegram(
+    db: Session = Depends(get_db),
+    usuario: Usuario = Depends(usuario_autenticado),
+):
+    emp = db.query(Empresa).filter(Empresa.id == usuario.empresa_id).first()
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    bot_username = ""
+    if token:
+        try:
+            import json as _json
+            from urllib.request import urlopen as _url
+            u = "https://api." + "telegram" + ".org/bot" + token + "/getMe"
+            d = _json.loads(_url(u, timeout=8).read().decode())
+            bot_username = (d.get("result") or {}).get("username", "")
+        except Exception:
+            pass
+    return {
+        "ativo": bool(emp and emp.telegram_chat_id),
+        "telegram_chat_id": emp.telegram_chat_id if emp else "",
+        "bot_username": bot_username,
+    }
+
+@app.post("/empresa/telegram/auto")
+def ativar_telegram_automatico(
+    db: Session = Depends(get_db),
+    usuario: Usuario = Depends(usuario_autenticado),
+):
+    emp = db.query(Empresa).filter(Empresa.id == usuario.empresa_id).first()
+    if not emp:
+        raise HTTPException(status_code=404, detail="Oficina não encontrada.")
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    if not token:
+        raise HTTPException(status_code=400, detail="Bot do Telegram não configurado no servidor.")
+
+    import json as _json
+    from urllib.request import Request as _Req, urlopen as _url
+    u_upd = "https://api." + "telegram" + ".org/bot" + token + "/getUpdates"
+    dados = _json.loads(_url(u_upd, timeout=10).read().decode())
+    cid = ""
+    for item in reversed(dados.get("result", [])):
+        msg = item.get("message") or item.get("edited_message") or {}
+        c = (msg.get("chat") or {}).get("id")
+        if c:
+            cid = str(c)
+            break
+    if not cid:
+        raise HTTPException(status_code=400, detail="Nenhuma mensagem recente encontrada. Abra o bot no Telegram, envie 'Oi' e clique novamente.")
+
+    emp.telegram_chat_id = cid
+    db.commit()
+
+    u_send = "https://api." + "telegram" + ".org/bot" + token + "/sendMessage"
+    txt = f"✅ *NEXORA OS Ativado!*\n🏢 Oficina: *{emp.nome}*\nTodos os dias às 20h00 você receberá aqui o resumo de OS, faturamento e estoque."
+    _url(_Req(u_send, data=_json.dumps({"chat_id": cid, "text": txt, "parse_mode": "Markdown"}).encode(), headers={"Content-Type": "application/json"}), timeout=10)
+    return {"mensagem": "Relatório diário no Telegram ativado com sucesso!", "telegram_chat_id": cid}
+
+
 app.mount("/", StaticFiles(directory="site", html=True), name="site_static")
