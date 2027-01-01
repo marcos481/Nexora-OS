@@ -794,9 +794,6 @@ def salvar_telegram_empresa(dados: TelegramConfigReq, usuario: Usuario = Depends
     return {"mensagem": "Chat ID do Telegram atualizado com sucesso.", "telegram_chat_id": emp.telegram_chat_id}
 
 
-app.mount("/", StaticFiles(directory="site", html=True), name="site_static")
-
-
 class TelegramConfigIn(BaseModel):
     telegram_chat_id: str
 
@@ -804,13 +801,13 @@ class TelegramConfigIn(BaseModel):
 def configurar_telegram_empresa(
     dados: TelegramConfigIn,
     db: Session = Depends(get_db),
-    usuario: Usuario = Depends(obter_usuario_atual),
+    usuario: Usuario = Depends(usuario_autenticado),
 ):
     emp = db.query(Empresa).filter(Empresa.id == usuario.empresa_id).first()
     if not emp:
         raise HTTPException(status_code=404, detail="Oficina não encontrada.")
     cid = (dados.telegram_chat_id or "").strip()
-    emp.telegram_chat_id = cid
+    emp.telegram_chat_id = cid or None
     db.commit()
 
     token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
@@ -826,3 +823,6 @@ def configurar_telegram_empresa(
         except Exception:
             pass
     return {"mensagem": "Chat ID salvo com sucesso!", "testado": testado}
+
+
+app.mount("/", StaticFiles(directory="site", html=True), name="site_static")
