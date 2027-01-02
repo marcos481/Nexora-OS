@@ -2,8 +2,8 @@ import os, json
 from datetime import datetime, timedelta
 from urllib.request import Request, urlopen
 from sqlalchemy import text
-from database import SessionLocal
-from models import Empresa, OrdemServico, PecaEstoque
+from database import SessionLocal, engine
+from models import Base, Empresa, OrdemServico, PecaEstoque
 
 def enviar_telegram(token, chat_id, texto):
     url = "https://api." + "telegram" + ".org/bot" + token + "/sendMessage"
@@ -19,9 +19,14 @@ def gerar_e_enviar():
         print("TELEGRAM_BOT_TOKEN nao configurado nas secrets. Encerrando sem erro.")
         return
 
+    Base.metadata.create_all(bind=engine)
     db = SessionLocal()
-    db.execute(text("ALTER TABLE empresas ADD COLUMN IF NOT EXISTS telegram_chat_id VARCHAR(64)"))
-    db.commit()
+    try:
+        db.execute(text("ALTER TABLE empresas ADD COLUMN IF NOT EXISTS telegram_chat_id VARCHAR(64)"))
+        db.commit()
+    except Exception:
+        db.rollback()
+
     agora = datetime.utcnow()
     inicio_dia = agora - timedelta(hours=24)
     data_br = (agora - timedelta(hours=3)).strftime("%d/%m/%Y")
@@ -32,15 +37,15 @@ def gerar_e_enviar():
     for emp in empresas:
         os_24h = db.query(OrdemServico).filter(
             OrdemServico.empresa_id == emp.id,
-            OrdemServico.criado_em >= inicio_dia
+            OrdemServico.data_entrada >= inicio_dia
         ).all()
 
         os_abertas = db.query(OrdemServico).filter(
             OrdemServico.empresa_id == emp.id,
-            OrdemServico.status.in_(["aberta", "em_andamento", "aguardando_peca"])
+            OrdemServico.status.in_(["aberta", "em_analise", "aguardando_aprovacao", "em_execucao"])
         ).count()
 
-        faturado_24h = sum(float(o.valor_total or 0) for o in os_24h if o.status in ("concluida", "entregue"))
+        faturado_24h = sum(float(o.valor_total or 0) for o in os_24h if o.status in ("pronta", "entregue"))
         pecas_baixas = db.query(PecaEstoque).filter(
             PecaEstoque.empresa_id == emp.id,
             PecaEstoque.quantidade <= PecaEstoque.estoque_minimo
@@ -56,7 +61,7 @@ def gerar_e_enviar():
             f"⏳ *OS em andamento na bancada:* {os_abertas}\n"
             f"💰 *Faturado concluído (24h):* R$ {faturado_24h:,.2f}\n"
             f"⚠️ *Estoque mínimo:* {alerta_pecas}\n\n"
-            f"_Enviado automaticamente pela Nuvem NEXORA._"
+            f"_Enviado automaticamente às 20h pela Nuvem NEXORA._"
         )
         try:
             enviar_telegram(token, emp.telegram_chat_id, msg)
