@@ -492,7 +492,7 @@ elif menu == "🛡️ Solicitações LGPD":
                 try:
                     r = requests.post(
                         f"{API_URL}/lgpd/solicitacoes",
-                        headers=headers,
+                        headers=headers_auth(),
                         json={
                             "titular_nome": titular_nome.strip(),
                             "titular_email": titular_email.strip() or None,
@@ -512,7 +512,7 @@ elif menu == "🛡️ Solicitações LGPD":
     st.divider()
     st.subheader("📋 Solicitações registradas")
     try:
-        r_list = requests.get(f"{API_URL}/lgpd/solicitacoes", headers=headers, timeout=20)
+        r_list = requests.get(f"{API_URL}/lgpd/solicitacoes", headers=headers_auth(), timeout=20)
         if r_list.status_code == 200:
             lista = r_list.json().get("solicitacoes", [])
             if not lista:
@@ -533,7 +533,7 @@ elif menu == "🛡️ Solicitações LGPD":
                         if st.button("Salvar andamento", key=f"btn_lgpd_{item['id']}"):
                             r_up = requests.patch(
                                 f"{API_URL}/lgpd/solicitacoes/{item['id']}",
-                                headers=headers,
+                                headers=headers_auth(),
                                 json={"status": novo_st, "observacao": obs_lgpd},
                                 timeout=20,
                             )
