@@ -175,3 +175,7 @@
 - Adicionada rota `POST /empresa/telegram` em `main.py` com disparo imediato de mensagem de boas-vindas/teste.
 - Incluída seção **📲 Relatório Diário Automático no Telegram (20h)** no painel operacional (`frontend.py`) e card de destaque na landing page (`site/index.html`).
 - Melhorada a experiência de ativação do Telegram no Painel (`frontend.py`) com detecção automática em 2 cliques (`/empresa/telegram/auto`) sem exigir digitação de Chat ID, e adicionado cartão de destaque nos recursos e planos da página comercial (`site/index.html`).
+
+### 02/01/2027 — Validação Real dos Relatórios Telegram & Sincronização Vercel
+- Corrigidos campos `data_entrada` e status (`pronta`, `entregue`) em `relatorio_diario_os_cloud.py` e validada entrega real no Telegram para oficinas e resumo administrativo.
+- Sincronizado deploy de produção na Vercel (`nexora-os-api` e `nexora-os-site`) para paridade total entre GitHub Actions e API.
