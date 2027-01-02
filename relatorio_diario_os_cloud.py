@@ -1,6 +1,7 @@
 import os, json
 from datetime import datetime, timedelta
 from urllib.request import Request, urlopen
+from sqlalchemy import text
 from database import SessionLocal
 from models import Empresa, OrdemServico, PecaEstoque
 
@@ -19,6 +20,8 @@ def gerar_e_enviar():
         return
 
     db = SessionLocal()
+    db.execute(text("ALTER TABLE empresas ADD COLUMN IF NOT EXISTS telegram_chat_id VARCHAR(64)"))
+    db.commit()
     agora = datetime.utcnow()
     inicio_dia = agora - timedelta(hours=24)
     data_br = (agora - timedelta(hours=3)).strftime("%d/%m/%Y")
